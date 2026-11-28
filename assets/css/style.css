@@ -146,7 +146,7 @@ a:focus-visible {
   grid-template-areas: "content portrait";
   column-gap: var(--column-gap);
   align-items: start;
-  padding-block: clamp(2rem, 6dvh, 4rem) clamp(3rem, 8dvh, 5.5rem);
+  padding-block: clamp(2.5rem, 8dvh, 5rem) clamp(1.25rem, 3.5dvh, 2.25rem);
 }
 
 .view-nav {
@@ -402,7 +402,7 @@ a:focus-visible {
 
 .timeline {
   position: relative;
-  --timeline-pad-y: 0.8rem;
+  --timeline-pad-y: 0.65rem;
   --timeline-date-col: 2.35rem;
   --timeline-gap: 2.25rem;
   --timeline-rail-x: calc(var(--timeline-date-col) + var(--timeline-gap) / 2);
@@ -423,8 +423,8 @@ a:focus-visible {
   opacity: 0;
   background: radial-gradient(
     3px 76px at 50% var(--timeline-pointer-y, -100px),
-    rgb(145 188 234 / 95%),
-    rgb(145 188 234 / 32%) 45%,
+    rgb(145 188 234 / 65%),
+    rgb(145 188 234 / 22%) 45%,
     transparent 100%
   );
   filter: blur(0.4px);
@@ -500,7 +500,7 @@ a:focus-visible {
 .timeline-item:last-child::before {
   top: calc(var(--timeline-pad-y) + var(--timeline-node-top) + 11px);
   bottom: auto;
-  height: 3.25rem;
+  height: 2.5rem;
   background: linear-gradient(to bottom, var(--timeline-rail-color), transparent);
 }
 
@@ -574,8 +574,8 @@ a:focus-visible {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  margin-top: 0.35rem;
+  gap: 0.1rem;
+  margin-top: 0.25rem;
 }
 
 .timeline-role {
@@ -584,7 +584,7 @@ a:focus-visible {
   grid-template-columns: var(--timeline-date-col) minmax(0, 1fr);
   column-gap: var(--timeline-gap);
   align-items: baseline;
-  padding-block: 0.22rem;
+  padding-block: 0.16rem;
   color: var(--color-text-soft);
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -600,7 +600,7 @@ a:focus-visible {
   position: absolute;
   z-index: 1;
   left: calc(var(--timeline-rail-x) - 2px);
-  top: 0.78rem;
+  top: 0.72rem;
   width: 5px;
   height: 5px;
   border: 1.5px solid var(--color-link-underline);
@@ -611,17 +611,17 @@ a:focus-visible {
 
 @media (hover: hover) {
   .timeline:hover .timeline-item:not(:hover) {
-    opacity: 0.76;
+    opacity: 0.82;
   }
 
   .timeline-item:hover::after {
     background: var(--color-accent);
-    box-shadow: 0 0 0 4px rgb(145 188 234 / 20%), 0 0 14px rgb(145 188 234 / 45%);
-    transform: scale(1.28);
+    box-shadow: 0 0 0 3px rgb(145 188 234 / 14%), 0 0 10px rgb(145 188 234 / 28%);
+    transform: scale(1.12);
   }
 
   .timeline-item-education:hover::after {
-    transform: rotate(45deg) scale(1.28);
+    transform: rotate(45deg) scale(1.12);
   }
 
   .timeline-item:hover > .timeline-period {
@@ -643,8 +643,8 @@ a:focus-visible {
   .timeline-role:hover::after {
     border-color: var(--color-accent);
     background: var(--color-accent);
-    box-shadow: 0 0 0 3px rgb(145 188 234 / 22%), 0 0 10px rgb(145 188 234 / 45%);
-    transform: scale(1.4);
+    box-shadow: 0 0 0 2px rgb(145 188 234 / 16%), 0 0 8px rgb(145 188 234 / 28%);
+    transform: scale(1.18);
   }
 }
 
@@ -719,12 +719,19 @@ h1 {
 .external-icon {
   flex-shrink: 0;
   opacity: 0.72;
-  transition: opacity 160ms ease;
+  transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .button-link:hover .external-icon,
 .button-link:focus-visible .external-icon {
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button-link:hover .external-icon,
+  .button-link:focus-visible .external-icon {
+    transform: translate(1.5px, -1.5px);
+  }
 }
 
 .button-link:hover,
@@ -855,14 +862,14 @@ h1 {
 /* The whole network arrives as one layer; the profile remains still. */
 @media (prefers-reduced-motion: no-preference) {
   .network {
-    animation: network-arrive 4.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: network-arrive 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
 @keyframes network-arrive {
   from {
     opacity: 0;
-    transform: translateY(calc(-50% + 20px)) scale(0.96) rotate(-2deg);
+    transform: translateY(calc(-50% + 12px)) scale(0.98) rotate(-1deg);
   }
   to {
     opacity: 1;
@@ -897,7 +904,7 @@ h1 {
   .view-nav {
     gap: 1.75rem;
     margin-top: 0;
-    margin-bottom: 0.875rem;
+    margin-bottom: 1.125rem;
   }
 
   .hero-heading {
@@ -917,6 +924,7 @@ h1 {
   }
 
   .profile-image {
+    border: 1px solid rgb(145 188 234 / 22%);
     border-radius: 50%;
   }
 
@@ -939,27 +947,35 @@ h1 {
 
   .hero-intro {
     max-width: 38ch;
-    margin-top: 1.25rem;
     margin-inline: 0;
     text-align: left;
     text-wrap: pretty;
   }
 
+  .not-found .hero-intro {
+    margin-top: 1.25rem;
+  }
+
   .hero-actions {
     justify-content: flex-start;
-    gap: 0.625rem;
+    gap: 0.5rem;
     margin-top: 1.5rem;
   }
 
+  .button-link {
+    min-height: 44px;
+    padding: 0.65rem clamp(0.65rem, 2.5vw, 1rem);
+  }
+
   .timeline {
-    --timeline-pad-y: 0.65rem;
+    --timeline-pad-y: 0.6rem;
     --timeline-date-col: 2.125rem;
     --timeline-gap: 1.5rem;
     --timeline-node-top: 0.42rem;
   }
 
   .timeline-item:last-child::before {
-    height: 2.5rem;
+    height: 2.25rem;
   }
 
   .timeline-org {
@@ -978,11 +994,17 @@ h1 {
   }
 
   .timeline-role::after {
-    top: 0.74rem;
+    top: 0.68rem;
   }
 
   .js .card-panel.is-hidden {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-actions .button-link {
+    flex: 1 1 auto;
   }
 }
 
@@ -1001,10 +1023,10 @@ h1 {
 
   .view-nav {
     margin-top: 0;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.875rem;
   }
 
-  .hero-intro {
+  .not-found .hero-intro {
     margin-top: 1rem;
   }
 
