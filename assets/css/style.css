@@ -652,7 +652,7 @@ h1 {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: clamp(0.5rem, 2vw, 0.75rem);
   margin-top: 1.5rem;
 }
 
@@ -681,7 +681,6 @@ h1 {
 .button-link {
   min-height: 48px;
   justify-content: center;
-  gap: 0.45rem;
   padding: 0.75rem clamp(0.75rem, 2vw, 1.125rem);
   border: 1px solid var(--color-link-underline);
   border-radius: 0.75rem;
@@ -692,21 +691,12 @@ h1 {
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
-.external-icon {
-  flex-shrink: 0;
-  opacity: 0.72;
-  transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.button-link:hover .external-icon,
-.button-link:focus-visible .external-icon {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .button-link:hover .external-icon,
-  .button-link:focus-visible .external-icon {
-    transform: translate(1.5px, -1.5px);
+@media screen {
+  .card-panel .button-link {
+    flex: 1 1 0;
+    max-width: 7rem;
+    padding-inline: 0.5rem;
+    border-radius: 0.5rem;
   }
 }
 
@@ -935,12 +925,6 @@ h1 {
     margin-top: 1.25rem;
   }
 
-  .hero-actions {
-    justify-content: flex-start;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-  }
-
   .button-link {
     min-height: 44px;
     padding: 0.65rem clamp(0.65rem, 2.5vw, 1rem);
@@ -980,7 +964,7 @@ h1 {
 }
 
 @media (max-width: 400px) {
-  .hero-actions .button-link {
+  .hero-actions .button-link-primary {
     flex: 1 1 auto;
   }
 }
@@ -1034,8 +1018,7 @@ h1 {
   .portrait::before,
   .portrait::after,
   .text-link,
-  .button-link,
-  .external-icon {
+  .button-link {
     transition: none;
   }
 
@@ -1118,7 +1101,6 @@ h1 {
   .skip-link,
   .view-nav,
   .network-scene,
-  .external-icon,
   .portrait::before,
   .portrait::after,
   .timeline::before {
