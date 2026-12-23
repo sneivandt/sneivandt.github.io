@@ -661,7 +661,6 @@ h1 {
   width: fit-content;
   min-height: 44px;
   align-items: center;
-  gap: 0.5rem;
   color: var(--color-accent);
   font-size: 0.875rem;
   font-weight: 600;
