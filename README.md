@@ -2,9 +2,9 @@
 
 Source for [stuartneivandt.com](https://stuartneivandt.com/), Stuart Neivandt's personal website.
 
-A single-page profile with Home and Career views built with plain HTML, native CSS, and vanilla JavaScript, hosted on GitHub Pages. **No build step, package installation, or framework runtime.** The files in this repository are the site.
+A scrollable profile and career history built with plain HTML and native CSS, hosted on GitHub Pages. **No build step, package installation, or framework runtime.** The files in this repository are the site.
 
-A decorative SVG network echoes the profile's cloud infrastructure work. It is anchored to the portrait and fades toward the text. It animates as one layer on arrival and settles within five seconds; the profile stays still. Reduced-motion preferences disable the animation, which works without JavaScript. A custom `404.html` page shares the same stylesheet, icons, font preloads, and Content Security Policy.
+The full-color portrait sits against a decorative [mountain landscape](assets/img/cascades.svg). A custom `404.html` page shares the same stylesheet, icons, font preloads, and Content Security Policy.
 
 ## Preview locally
 
@@ -21,8 +21,6 @@ The included server sends no-cache HTTP headers and serves `404.html` for missin
 ```bash
 python3 -m http.server 8000
 ```
-
-Serve over HTTP rather than opening `index.html` as a file so ES modules work correctly.
 
 ## Making changes
 
@@ -48,12 +46,6 @@ HTML and CSS checks use the official [Nu Html Checker](https://github.com/valida
 docker run --rm --volume "$PWD:/data:ro" \
   ghcr.io/validator/validator:latest \
   vnu --skip-non-html --also-check-css /data
-```
-
-Check JavaScript syntax with Node.js:
-
-```bash
-node --check assets/js/main.js
 ```
 
 Check JSON files and helper script syntax with Python's standard library:

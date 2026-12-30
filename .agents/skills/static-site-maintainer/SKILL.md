@@ -11,13 +11,12 @@ Use this skill for the site's content, presentation, and local maintenance:
 
 - `index.html` and `404.html`
 - `assets/css/style.css`
-- `assets/js/main.js`
 - fonts and images under `assets/`
 - `README.md` and `scripts/serve.py`
 
 Read `AGENTS.md` for repository-wide conventions. Use `github-pages-seo-pwa` for head metadata, structured data, domain configuration, the manifest, and crawling files.
 
-The current page is a single profile with Home and Career views. `assets/js/main.js` manages the view switcher; there are no active Web Components. Inspect the current source before assuming a component or footer is active.
+The current page is a scrollable profile and career history with no JavaScript or Web Components. Inspect the current source before assuming a component or footer is active.
 
 ## Hard Constraints
 
@@ -49,7 +48,7 @@ The current page is a single profile with Home and Career views. `assets/js/main
 ## JavaScript and Components
 
 - Use relative ES module imports and native Custom Elements only when reusable interaction is needed.
-- Wire new components through `assets/js/main.js` and add their markup where they are used. Do not add an import merely because a component file exists.
+- Load components only where they are used. Do not add an import merely because a component file exists.
 - Guard `attachShadow()` with `if (!this.shadowRoot)`; use Shadow DOM for standalone encapsulation, not composition that depends on global styles.
 - Treat attribute values as plain text. Use `textContent` or escape them before inserting them into HTML.
 - Clean up listeners, timers, and observers in `disconnectedCallback()` when allocated; verify reconnecting does not duplicate them.
@@ -62,7 +61,7 @@ Run `./scripts/serve.py` from the repository root and open `http://127.0.0.1:800
 
 ## Validation
 
-- Run `node --check` on touched JavaScript files, including `main.js` when imports change, and `python3 -m py_compile scripts/serve.py` when editing the local preview server.
+- Run `node --check` on touched JavaScript files and `python3 -m py_compile scripts/serve.py` when editing the local preview server.
 - For page changes, verify static serving, landmarks, heading order, keyboard navigation, mobile layout, and reduced-motion behavior.
 - Include screenshots when opening pull requests for visual changes.
 - For documentation-only edits, check commands and relative links against the repository; no site audit or content-date change is needed.

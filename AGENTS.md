@@ -33,7 +33,7 @@ Use the relevant skill under `.agents/skills/`:
 - `static-site-maintainer`: content, layout, styling, JavaScript, components, assets, and documentation.
 - `github-pages-seo-pwa`: metadata, structured data, publishing configuration, crawling files, and web app manifest.
 
-Inspect the current source before assuming a feature is active. The JavaScript entry point currently manages the in-page Home/Career view switcher.
+Inspect the current source before assuming a feature is active. The profile currently uses HTML and CSS only.
 
 ## Validation
 
