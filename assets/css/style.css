@@ -59,7 +59,7 @@ a {
   text-decoration: none;
 }
 
-a:hover {
+.skip-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -195,6 +195,12 @@ nav a:hover, .button-link:hover {
 
   nav a:focus-visible span {
     transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  #main-content::before {
+    background-image: url("../img/cascades.svg#sunrise");
   }
 }
 
