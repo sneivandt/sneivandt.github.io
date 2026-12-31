@@ -18,7 +18,7 @@ Use this skill when changing any of the site's publishing and discovery surface:
 - `CNAME`
 - `_config.yml`
 
-Read `AGENTS.md` for repository-wide conventions. Use `static-site-maintainer` for visible content, layout, assets, JavaScript components, and documentation. Inspect related metadata and asset references, but edit only the surfaces affected by the change.
+Read `AGENTS.md` for repository-wide conventions. Use `static-site-maintainer` for visible content, layout, assets, and documentation. Inspect related metadata and asset references, but edit only the surfaces affected by the change.
 
 ## Current Architecture
 

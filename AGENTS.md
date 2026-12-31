@@ -30,7 +30,7 @@ This is a small personal website served directly by GitHub Pages. Keep changes s
 
 Use the relevant skill under `.agents/skills/`:
 
-- `static-site-maintainer`: content, layout, styling, JavaScript, components, assets, and documentation.
+- `static-site-maintainer`: content, layout, styling, assets, and documentation.
 - `github-pages-seo-pwa`: metadata, structured data, publishing configuration, crawling files, and web app manifest.
 
 Inspect the current source before assuming a feature is active. The profile currently uses HTML and CSS only.

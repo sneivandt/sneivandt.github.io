@@ -253,7 +253,7 @@ h3 {
 }
 
 .not-found {
-  margin-block: 12vh;
+  margin-block: clamp(2rem, 5vw, 4rem);
 }
 
 .button-link {
@@ -346,5 +346,30 @@ h3 {
     color: inherit;
     background: none;
     padding: 0;
+  }
+
+  nav {
+    grid-area: 4 / 1 / 5 / -1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    display: grid;
+    grid-template-columns: 4.25em 1fr;
+    flex: none;
+    max-width: none;
+    min-height: auto;
+  }
+
+  nav a span {
+    display: none;
+  }
+
+  nav a::after {
+    content: attr(href);
+    font-weight: 400;
+    overflow-wrap: anywhere;
   }
 }

@@ -29,7 +29,8 @@ Keep the site small, readable, and directly publishable:
 - Keep visible content, page descriptions, social tags, and structured data consistent.
 - Keep `404.html` aligned when changing shared stylesheets, icons, font preloads, or the Content Security Policy.
 - Reuse existing CSS custom properties for colors, spacing, and typography.
-- Use vanilla JavaScript and native Web Components when interaction is needed. Keep the profile usable without JavaScript.
+- Keep the profile and career history readable in a single HTML document.
+- Keep the [1200×630 social card](assets/img/og-card.png) in sync with the portrait and landscape. Check that both profile URLs appear in print preview.
 - Optimize images before committing, include image dimensions, and keep fonts self-hosted.
 - Preserve semantic headings, keyboard navigation, visible focus styles, touch-friendly buttons, and reduced-motion support.
 - Update the sitemap's `lastmod` and structured data's `dateModified` when published page content changes materially.
@@ -38,7 +39,9 @@ The favicon uses a circular version of the existing portrait in a 96×96 PNG, wi
 
 ## Checks
 
-Pushes to `main` and pull requests targeting `main` run HTML/CSS validation, JavaScript syntax checks, HTML/Markdown link checks, Python standard-library validation (for `manifest.json`, `.github/lighthouserc.json`, `sitemap.xml`, inline JSON-LD in `index.html`, `index.html`/`404.html` head parity, local manifest/social image assets, and `scripts/serve.py`), and [Lighthouse CI](.github/lighthouserc.json) requiring scores of at least **95** in performance, accessibility, best practices, and SEO. Lighthouse CI can also be triggered manually via `workflow_dispatch`.
+Pushes to `main` and pull requests targeting `main` run HTML/CSS validation, HTML/Markdown link checks, and Python standard-library checks for JSON, XML, inline JSON-LD, shared head tags, local manifest and social images, and `scripts/serve.py`. CI also syntax-checks any JavaScript files present.
+
+[Lighthouse CI](.github/lighthouserc.json) checks the homepage and requires scores of at least **95** in performance, accessibility, best practices, and SEO. It can also be triggered manually via `workflow_dispatch`.
 
 HTML and CSS checks use the official [Nu Html Checker](https://github.com/validator/validator) image, whose supported production release is `latest`. This keeps validation compatible with modern CSS without suppressing errors. Errors fail the check; informational warnings remain visible in its output. With Docker available, run the same check locally:
 

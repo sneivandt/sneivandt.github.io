@@ -3,8 +3,7 @@
     "collect": {
       "staticDistDir": ".",
       "url": [
-        "http://localhost/",
-        "http://localhost/#career"
+        "http://localhost/"
       ]
     },
     "assert": {

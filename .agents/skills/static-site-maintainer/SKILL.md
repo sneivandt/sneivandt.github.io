@@ -1,6 +1,6 @@
 ---
 name: static-site-maintainer
-description: Maintain this dependency-free static site, including page content, layout, CSS, vanilla JavaScript, native Web Components, assets, and README documentation. Use for site edits that must preserve raw GitHub Pages hosting without a build step.
+description: Maintain this dependency-free static site, including page content, layout, CSS, assets, and README documentation. Use for site edits that must preserve raw GitHub Pages hosting without a build step.
 ---
 
 # Static Site Maintainer
@@ -16,7 +16,7 @@ Use this skill for the site's content, presentation, and local maintenance:
 
 Read `AGENTS.md` for repository-wide conventions. Use `github-pages-seo-pwa` for head metadata, structured data, domain configuration, the manifest, and crawling files.
 
-The current page is a scrollable profile and career history with no JavaScript or Web Components. Inspect the current source before assuming a component or footer is active.
+The profile and career history share one scrollable HTML page styled with native CSS.
 
 ## Hard Constraints
 
@@ -34,7 +34,7 @@ The current page is a scrollable profile and career history with no JavaScript o
 - Respect `prefers-reduced-motion` for any added animation.
 - Keep changes readable in source form because the repo has no compilation step.
 - Keep core content and navigation usable without JavaScript.
-- Keep documentation aligned with actual imports, markup, and CI configuration rather than describing unused capabilities as live features.
+- Keep documentation aligned with the current markup, styles, and CI configuration.
 
 ## Site Checklist
 
@@ -44,16 +44,8 @@ The current page is a scrollable profile and career history with no JavaScript o
 - Provide descriptive `alt` text for meaningful images and empty `alt` for decorative ones.
 - Preserve mobile-first behavior and fluid sizing with `clamp()` where appropriate.
 - Avoid adding large visual systems or utility sprawl for one-off changes.
-
-## JavaScript and Components
-
-- Use relative ES module imports and native Custom Elements only when reusable interaction is needed.
-- Load components only where they are used. Do not add an import merely because a component file exists.
-- Guard `attachShadow()` with `if (!this.shadowRoot)`; use Shadow DOM for standalone encapsulation, not composition that depends on global styles.
-- Treat attribute values as plain text. Use `textContent` or escape them before inserting them into HTML.
-- Clean up listeners, timers, and observers in `disconnectedCallback()` when allocated; verify reconnecting does not duplicate them.
 - Prefer native controls and keyboard behavior. Label icon-only links without redundant `title` attributes and hide decorative animation from assistive technology.
-- Respect reduced-motion preferences and avoid unnecessary helpers or libraries.
+- Verify that the social profile URLs remain readable in print.
 
 ## Local Preview
 
