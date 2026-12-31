@@ -30,6 +30,22 @@
 <body>
 
 <main id="main-content">
+  <div class="landscape" aria-hidden="true">
+    <svg viewBox="0 0 1600 400">
+      <use href="assets/img/cascades.svg#background"/>
+      <g class="sunrise">
+        <use class="halo" href="assets/img/cascades.svg#halo"/>
+        <use href="assets/img/cascades.svg#sun"/>
+      </g>
+      <use class="clouds" href="assets/img/cascades.svg#clouds"/>
+      <g class="flock" fill="#102441" stroke="#102441" stroke-width="2" stroke-linejoin="round" opacity="0">
+        <use href="assets/img/cascades.svg#bird"/>
+        <use href="assets/img/cascades.svg#bird" x="-43" y="-14"/>
+        <use href="assets/img/cascades.svg#bird" x="-61" y="15"/>
+      </g>
+      <use href="assets/img/cascades.svg#mountains"/>
+    </svg>
+  </div>
   <section class="not-found container" aria-labelledby="not-found-title">
     <h1 id="not-found-title">Page not found</h1>
     <p class="hero-intro">The page you’re looking for doesn’t exist or has moved.</p>

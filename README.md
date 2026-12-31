@@ -4,7 +4,7 @@ Source for [stuartneivandt.com](https://stuartneivandt.com/), Stuart Neivandt's 
 
 A scrollable profile and career history built with plain HTML and native CSS, hosted on GitHub Pages. **No build step, package installation, or framework runtime.** The files in this repository are the site.
 
-The full-color portrait sits against a decorative [mountain landscape](assets/img/cascades.svg). On arrival, three birds cross the sky once as the glow brightens. On small screens, the sun also rises behind the ridge and the clouds drift across it. The social links respond to hover, keyboard focus, and touch. All motion respects reduced-motion preferences.
+The full-color portrait sits against a decorative [mountain landscape](assets/img/cascades.svg). On each page load or refresh, three birds cross the sky once as the glow brightens. On small screens, the sun also rises behind the ridge and the clouds drift across it. The social links respond to hover, keyboard focus, and touch. All motion respects reduced-motion preferences.
 
 A custom `404.html` page shares the same stylesheet, icons, font preloads, and Content Security Policy.
 

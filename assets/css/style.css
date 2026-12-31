@@ -88,11 +88,76 @@ a:focus-visible {
   width: calc(100% - 2 * max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right)));
 }
 
-#main-content::before {
-  content: "";
+.landscape {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landscape svg {
   display: block;
-  height: max(13rem, 25vw);
-  background: url("../img/cascades.svg") center bottom / cover no-repeat;
+  width: max(100%, 52rem);
+  margin-left: min(0px, (100% - 52rem) * 0.5);
+}
+
+@keyframes fly {
+  from { transform: translate(780px, 158px); }
+  15%, 80% { opacity: 1; }
+  to { transform: translate(1090px, 78px); }
+}
+
+@keyframes flap {
+  30% { transform: scaleY(.35); }
+  65% { transform: scaleY(1); }
+}
+
+@keyframes rise {
+  from { transform: translateY(52px); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-64px); }
+}
+
+@keyframes sunset {
+  from { opacity: .55; transform: scale(.85); }
+  65% { opacity: 1; transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo, .flock use {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .halo {
+    animation: sunset 3.6s ease-in-out;
+  }
+
+  .flock {
+    animation: fly 5s linear;
+  }
+
+  .flock use {
+    animation: flap 1s ease-in-out 5;
+  }
+
+  .flock use:nth-child(2) {
+    animation-delay: -.35s;
+  }
+
+  .flock use:nth-child(3) {
+    animation-delay: -.6s;
+  }
+}
+
+@media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .sunrise {
+    animation: rise 3.6s ease-out;
+  }
+
+  .clouds {
+    animation: drift 4.5s ease-out;
+  }
 }
 
 .profile {
@@ -177,10 +242,6 @@ nav a:hover, .button-link:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #main-content::before {
-    background-image: url("../img/cascades.svg#sunset");
-  }
-
   nav a {
     transition: transform 120ms ease-out, background-color 160ms ease-out;
   }
@@ -195,12 +256,6 @@ nav a:hover, .button-link:hover {
 
   nav a:focus-visible span {
     transform: translate(2px, -2px);
-  }
-}
-
-@media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
-  #main-content::before {
-    background-image: url("../img/cascades.svg#sunrise");
   }
 }
 
@@ -302,8 +357,8 @@ h3 {
 }
 
 @media (max-width: 48rem) {
-  #main-content::before {
-    background-position: 80% bottom;
+  .landscape svg {
+    margin-left: min(0px, (100% - 52rem) * 0.8);
   }
 
   .profile {
@@ -364,7 +419,7 @@ h3 {
     --color-accent: #94370b;
   }
 
-  #main-content::before, .skip-link {
+  .landscape, .skip-link {
     display: none;
   }
 

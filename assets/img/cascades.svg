@@ -1,57 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <style>
-      :target ellipse {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: sunset 3.6s ease-in-out;
-      }
-
-      #sunrise:target {
-        animation: rise 3.6s ease-out;
-      }
-
-      #sunrise:target + #clouds {
-        animation: drift 4.5s ease-out;
-      }
-
-      #sunrise:target ~ #flock, #sunset:target #flock {
-        animation: fly 5s linear;
-      }
-
-      #sunrise:target ~ #flock use, #sunset:target #flock use {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: flap 1s ease-in-out 5;
-      }
-
-      @keyframes fly {
-        from { transform: translate(780px, 158px); }
-        15%, 80% { opacity: 1; }
-        to { transform: translate(1090px, 78px); }
-      }
-
-      @keyframes flap {
-        30% { transform: scaleY(.35); }
-        65% { transform: scaleY(1); }
-      }
-
-      @keyframes rise {
-        from { transform: translateY(52px); }
-        to { transform: translateY(0); }
-      }
-
-      @keyframes drift {
-        from { transform: translateX(-64px); }
-        to { transform: translateX(0); }
-      }
-
-      @keyframes sunset {
-        from { opacity: .55; transform: scale(.85); }
-        65% { opacity: 1; transform: scale(1.1); }
-        to { opacity: 1; transform: scale(1); }
-      }
-    </style>
     <linearGradient id="sky" x2="0" y2="1">
       <stop stop-color="#101f46"/>
       <stop offset=".36" stop-color="#414681"/>
@@ -80,37 +28,32 @@
       <use href="#fir" transform="translate(53 22) scale(.7)"/>
     </g>
   </defs>
-  <path fill="url(#sky)" d="M0 0H1600V400H0Z"/>
-  <path fill="url(#stars)" opacity=".7" d="M0 0H1600V200H0Z"/>
-  <g id="sunset">
-    <g id="sunrise">
-      <ellipse fill="url(#glow)" cx="925" cy="225" rx="480" ry="265"/>
-      <circle fill="#ffce86" cx="925" cy="215" r="78"/>
-    </g>
-    <path id="clouds" fill="#ffc09f" opacity=".5" d="m560 212 170-9 162 9Zm380-39 116-6 91 6Zm-149 58 103-5 49 5Zm-508-66 117-5 53 5Z"/>
-    <g id="flock" fill="#102441" stroke="#102441" stroke-width="2" stroke-linejoin="round" opacity="0">
-      <use href="#bird"/>
-      <use href="#bird" x="-43" y="-14" style="animation-delay: -.35s"/>
-      <use href="#bird" x="-61" y="15" style="animation-delay: -.6s"/>
-    </g>
+  <g id="background">
+    <path fill="url(#sky)" d="M0 0H1600V400H0Z"/>
+    <path fill="url(#stars)" opacity=".7" d="M0 0H1600V200H0Z"/>
   </g>
-  <path fill="#795486" d="M0 130 240 213 365 175 462 236 518 219 647 266 746 240 837 281 910 298 1250 210 1360 265 1500 182 1600 220V400H0Z"/>
-  <path fill="url(#shade)" d="m660 340 132-56 63-17 67-39 26-6 49-34 30-8 46-47 21-7 20-25 24 1 16 20 14 4 31 42 37 16 48 40 29 6 149 83v87H660Z"/>
-  <path fill="#ffa784" d="m792 284 63-17 67-39 26-6 49-34 30-8 46-47 21-7 20-25 24 1-22 10-10 29-27 10-37 50 11-32-32 37-28 4-48 39 10-19-59 39 11-14Z"/>
-  <path fill="#c8b4d3" d="m1138 102 16 20 14 4 31 42 37 16 48 40-72-34 6 17-51-59-9-3 17 46-42-66-10 20-31 30 24-63Zm-70 99-81 73 46-56 14 1 27-42Z"/>
-  <path fill="#323d75" d="M0 205 164 172 228 200 266 195 383 252 435 243 566 289 656 279 821 323 934 301 1100 241 1190 267 1356 226 1394 230 1500 188 1600 158V400H0Z"/>
-  <path fill="#1a3158" d="M0 167Q190 222 315 270T671 332L799 348 1000 315 1090 323 1300 265 1400 269 1600 202V400H0Z"/>
-  <path fill="#102441" d="M0 300 290 289 536 338 760 361 966 344 1136 307 1280 322 1600 236V400H0Z"/>
-  <g fill="#09162a">
-    <use href="#trees" transform="translate(0 161) scale(3)"/>
-    <use href="#trees" transform="translate(153 227) scale(2)"/>
-    <use href="#trees" transform="translate(254 245) scale(1.8)"/>
-    <use href="#trees" transform="translate(353 280) scale(1.35)"/>
-    <use href="#trees" transform="translate(438 308)"/>
-    <use href="#trees" transform="translate(1220 295)"/>
-    <use href="#trees" transform="translate(1272 260) scale(1.5)"/>
-    <use href="#trees" transform="translate(1350 206) scale(2.4)"/>
-    <use href="#trees" transform="translate(1470 158) scale(3)"/>
-    <path d="M0 300Q470 386 800 374T1600 293V400H0Z"/>
+  <ellipse id="halo" fill="url(#glow)" cx="925" cy="225" rx="480" ry="265"/>
+  <circle id="sun" fill="#ffce86" cx="925" cy="215" r="78"/>
+  <path id="clouds" fill="#ffc09f" opacity=".5" d="m560 212 170-9 162 9Zm380-39 116-6 91 6Zm-149 58 103-5 49 5Zm-508-66 117-5 53 5Z"/>
+  <g id="mountains">
+    <path fill="#795486" d="M0 130 240 213 365 175 462 236 518 219 647 266 746 240 837 281 910 298 1250 210 1360 265 1500 182 1600 220V400H0Z"/>
+    <path fill="url(#shade)" d="m660 340 132-56 63-17 67-39 26-6 49-34 30-8 46-47 21-7 20-25 24 1 16 20 14 4 31 42 37 16 48 40 29 6 149 83v87H660Z"/>
+    <path fill="#ffa784" d="m792 284 63-17 67-39 26-6 49-34 30-8 46-47 21-7 20-25 24 1-22 10-10 29-27 10-37 50 11-32-32 37-28 4-48 39 10-19-59 39 11-14Z"/>
+    <path fill="#c8b4d3" d="m1138 102 16 20 14 4 31 42 37 16 48 40-72-34 6 17-51-59-9-3 17 46-42-66-10 20-31 30 24-63Zm-70 99-81 73 46-56 14 1 27-42Z"/>
+    <path fill="#323d75" d="M0 205 164 172 228 200 266 195 383 252 435 243 566 289 656 279 821 323 934 301 1100 241 1190 267 1356 226 1394 230 1500 188 1600 158V400H0Z"/>
+    <path fill="#1a3158" d="M0 167Q190 222 315 270T671 332L799 348 1000 315 1090 323 1300 265 1400 269 1600 202V400H0Z"/>
+    <path fill="#102441" d="M0 300 290 289 536 338 760 361 966 344 1136 307 1280 322 1600 236V400H0Z"/>
+    <g fill="#09162a">
+      <use href="#trees" transform="translate(0 161) scale(3)"/>
+      <use href="#trees" transform="translate(153 227) scale(2)"/>
+      <use href="#trees" transform="translate(254 245) scale(1.8)"/>
+      <use href="#trees" transform="translate(353 280) scale(1.35)"/>
+      <use href="#trees" transform="translate(438 308)"/>
+      <use href="#trees" transform="translate(1220 295)"/>
+      <use href="#trees" transform="translate(1272 260) scale(1.5)"/>
+      <use href="#trees" transform="translate(1350 206) scale(2.4)"/>
+      <use href="#trees" transform="translate(1470 158) scale(3)"/>
+      <path d="M0 300Q470 386 800 374T1600 293V400H0Z"/>
+    </g>
   </g>
 </svg>
