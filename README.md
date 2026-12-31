@@ -4,7 +4,9 @@ Source for [stuartneivandt.com](https://stuartneivandt.com/), Stuart Neivandt's 
 
 A scrollable profile and career history built with plain HTML and native CSS, hosted on GitHub Pages. **No build step, package installation, or framework runtime.** The files in this repository are the site.
 
-The full-color portrait sits against a decorative [mountain landscape](assets/img/cascades.svg). A custom `404.html` page shares the same stylesheet, icons, font preloads, and Content Security Policy.
+The full-color portrait sits against a decorative [mountain landscape](assets/img/cascades.svg). The sunset glow animates once on arrival, and the social links respond to hover, keyboard focus, and touch. Both effects respect reduced-motion preferences.
+
+A custom `404.html` page shares the same stylesheet, icons, font preloads, and Content Security Policy.
 
 ## Preview locally
 

@@ -176,6 +176,34 @@ nav a:hover, .button-link:hover {
   background: var(--color-text);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  #main-content::before {
+    background-image: url("../img/cascades.svg#sunset");
+  }
+
+  nav a {
+    transition: transform 120ms ease-out, background-color 160ms ease-out;
+  }
+
+  nav a:active {
+    transform: scale(0.97);
+  }
+
+  nav a span {
+    transition: transform 160ms ease-out;
+  }
+
+  nav a:focus-visible span {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  nav a:hover span {
+    transform: translate(2px, -2px);
+  }
+}
+
 .career {
   margin-top: clamp(2.5rem, 4vw, 4rem);
   padding-bottom: max(3rem, env(safe-area-inset-bottom));

@@ -1,5 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice">
   <defs>
+    <style>
+      #sunset:target {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: sunset 3.6s ease-in-out;
+      }
+
+      @keyframes sunset {
+        from { opacity: .55; transform: scale(.85); }
+        65% { opacity: 1; transform: scale(1.1); }
+        to { opacity: 1; transform: scale(1); }
+      }
+    </style>
     <linearGradient id="sky" x2="0" y2="1">
       <stop stop-color="#101f46"/>
       <stop offset=".36" stop-color="#414681"/>
@@ -29,7 +42,7 @@
   </defs>
   <path fill="url(#sky)" d="M0 0H1600V400H0Z"/>
   <path fill="url(#stars)" opacity=".7" d="M0 0H1600V200H0Z"/>
-  <ellipse fill="url(#glow)" cx="925" cy="225" rx="480" ry="265"/>
+  <ellipse id="sunset" fill="url(#glow)" cx="925" cy="225" rx="480" ry="265"/>
   <circle fill="#ffce86" cx="925" cy="215" r="78"/>
   <path fill="#ffc09f" opacity=".5" d="m560 212 170-9 162 9Zm380-39 116-6 91 6Zm-149 58 103-5 49 5Zm-508-66 117-5 53 5Z"/>
   <path fill="#795486" d="M0 130 240 213 365 175 462 236 518 219 647 266 746 240 837 281 910 298 1250 210 1360 265 1500 182 1600 220V400H0Z"/>
